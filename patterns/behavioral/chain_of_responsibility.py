@@ -38,9 +38,7 @@ class Handler(ABC):
         As an alternative you might even in case of success
         call the next handler.
         """
-        res = self.check_range(request)
-        if not res and self.successor:
-            self.successor.handle(request)
+        pass
 
     @abstractmethod
     def check_range(self, request: int) -> Optional[bool]:
@@ -54,10 +52,7 @@ class ConcreteHandler0(Handler):
 
     @staticmethod
     def check_range(request: int) -> Optional[bool]:
-        if 0 <= request < 10:
-            print(f"request {request} handled in handler 0")
-            return True
-        return None
+        pass
 
 
 class ConcreteHandler1(Handler):
@@ -66,32 +61,24 @@ class ConcreteHandler1(Handler):
     start, end = 10, 20
 
     def check_range(self, request: int) -> Optional[bool]:
-        if self.start <= request < self.end:
-            print(f"request {request} handled in handler 1")
-            return True
-        return None
+        pass
 
 
 class ConcreteHandler2(Handler):
     """... With helper methods."""
 
     def check_range(self, request: int) -> Optional[bool]:
-        start, end = self.get_interval_from_db()
-        if start <= request < end:
-            print(f"request {request} handled in handler 2")
-            return True
-        return None
+        pass
 
     @staticmethod
     def get_interval_from_db() -> Tuple[int, int]:
-        return (20, 30)
+        pass
 
 
 class FallbackHandler(Handler):
     @staticmethod
     def check_range(request: int) -> Optional[bool]:
-        print(f"end of chain, no handler for {request}")
-        return False
+        pass
 
 
 def main():

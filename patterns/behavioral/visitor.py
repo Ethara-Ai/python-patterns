@@ -35,22 +35,13 @@ class C(A, B):
 
 class Visitor:
     def visit(self, node: Union[A, C, B], *args, **kwargs) -> None:
-        meth = None
-        for cls in node.__class__.__mro__:
-            meth_name = "visit_" + cls.__name__
-            meth = getattr(self, meth_name, None)
-            if meth:
-                break
-
-        if not meth:
-            meth = self.generic_visit
-        return meth(node, *args, **kwargs)
+        pass
 
     def generic_visit(self, node: A, *args, **kwargs) -> None:
-        print("generic_visit " + node.__class__.__name__)
+        pass
 
     def visit_B(self, node: Union[C, B], *args, **kwargs) -> None:
-        print("visit_B " + node.__class__.__name__)
+        pass
 
 
 def main():

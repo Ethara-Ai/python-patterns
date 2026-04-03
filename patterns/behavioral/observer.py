@@ -41,8 +41,7 @@ class Subject:
         Args:
             observer (Observer): The observer instance to attach.
         """
-        if observer not in self._observers:
-            self._observers.append(observer)
+        pass
 
     def detach(self, observer: Observer) -> None:
         """
@@ -51,17 +50,13 @@ class Subject:
         Args:
             observer (Observer): The observer instance to detach.
         """
-        try:
-            self._observers.remove(observer)
-        except ValueError:
-            pass
+        pass
 
     def notify(self) -> None:
         """
         Notify all attached observers by calling their update method.
         """
-        for observer in self._observers:
-            observer.update(self)
+        pass
 
 
 class Data(Subject):
@@ -72,22 +67,21 @@ class Data(Subject):
 
     @property
     def data(self) -> int:
-        return self._data
+        pass
 
     @data.setter
     def data(self, value: int) -> None:
-        self._data = value
-        self.notify()
+        pass
 
 
 class HexViewer:
     def update(self, subject: Data) -> None:
-        print(f"HexViewer: Subject {subject.name} has data 0x{subject.data:x}")
+        pass
 
 
 class DecimalViewer:
     def update(self, subject: Data) -> None:
-        print(f"DecimalViewer: Subject {subject.name} has data {subject.data}")
+        pass
 
 
 def main():

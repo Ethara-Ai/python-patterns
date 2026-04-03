@@ -32,7 +32,7 @@ class TextTag:
         self._text = text
 
     def render(self) -> str:
-        return self._text
+        pass
 
 
 class BoldWrapper(TextTag):
@@ -42,7 +42,7 @@ class BoldWrapper(TextTag):
         self._wrapped = wrapped
 
     def render(self) -> str:
-        return f"<b>{self._wrapped.render()}</b>"
+        pass
 
 
 class ItalicWrapper(TextTag):
@@ -52,7 +52,7 @@ class ItalicWrapper(TextTag):
         self._wrapped = wrapped
 
     def render(self) -> str:
-        return f"<i>{self._wrapped.render()}</i>"
+        pass
 
 
 def main():

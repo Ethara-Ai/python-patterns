@@ -33,12 +33,10 @@ class HideFileCommand:
         self._hidden_files: List[str] = []
 
     def execute(self, filename: str) -> None:
-        print(f"hiding {filename}")
-        self._hidden_files.append(filename)
+        pass
 
     def undo(self) -> None:
-        filename = self._hidden_files.pop()
-        print(f"un-hiding {filename}")
+        pass
 
 
 class DeleteFileCommand:
@@ -51,12 +49,10 @@ class DeleteFileCommand:
         self._deleted_files: List[str] = []
 
     def execute(self, filename: str) -> None:
-        print(f"deleting {filename}")
-        self._deleted_files.append(filename)
+        pass
 
     def undo(self) -> None:
-        filename = self._deleted_files.pop()
-        print(f"restoring {filename}")
+        pass
 
 
 class MenuItem:
@@ -68,10 +64,10 @@ class MenuItem:
         self._command = command
 
     def on_do_press(self, filename: str) -> None:
-        self._command.execute(filename)
+        pass
 
     def on_undo_press(self) -> None:
-        self._command.undo()
+        pass
 
 
 def main():

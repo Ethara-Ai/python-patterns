@@ -37,24 +37,19 @@ class GreekLocalizer:
 
     def localize(self, msg: str) -> str:
         """We'll punt if we don't have a translation"""
-        return self.translations.get(msg, msg)
+        pass
 
 
 class EnglishLocalizer:
     """Simply echoes the message"""
 
     def localize(self, msg: str) -> str:
-        return msg
+        pass
 
 
 def get_localizer(language: str = "English") -> Localizer:
     """Factory"""
-    localizers: Dict[str, Type[Localizer]] = {
-        "English": EnglishLocalizer,
-        "Greek": GreekLocalizer,
-    }
-
-    return localizers.get(language, EnglishLocalizer)()
+    pass
 
 
 def main():

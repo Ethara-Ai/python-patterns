@@ -11,39 +11,27 @@ Django class based views: https://docs.djangoproject.com/en/2.1/topics/class-bas
 
 
 def get_text() -> str:
-    return "plain-text"
+    pass
 
 
 def get_pdf() -> str:
-    return "pdf"
+    pass
 
 
 def get_csv() -> str:
-    return "csv"
+    pass
 
 
 def convert_to_text(data: str) -> str:
-    print("[CONVERT]")
-    return f"{data} as text"
+    pass
 
 
 def saver() -> None:
-    print("[SAVE]")
+    pass
 
 
 def template_function(getter, converter=False, to_save=False) -> None:
-    data = getter()
-    print(f"Got `{data}`")
-
-    if len(data) <= 3 and converter:
-        data = converter(data)
-    else:
-        print("Skip conversion")
-
-    if to_save:
-        saver()
-
-    print(f"`{data}` was processed")
+    pass
 
 
 def main():

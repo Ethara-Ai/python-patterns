@@ -30,13 +30,13 @@ class CompositeSpecification(Specification):
         pass
 
     def and_specification(self, candidate: "Specification") -> "AndSpecification":
-        return AndSpecification(self, candidate)
+        pass
 
     def or_specification(self, candidate: "Specification") -> "OrSpecification":
-        return OrSpecification(self, candidate)
+        pass
 
     def not_specification(self) -> "NotSpecification":
-        return NotSpecification(self)
+        pass
 
 
 class AndSpecification(CompositeSpecification):
@@ -45,10 +45,7 @@ class AndSpecification(CompositeSpecification):
         self._other: Specification = other
 
     def is_satisfied_by(self, candidate: Union["User", str]) -> bool:
-        return bool(
-            self._one.is_satisfied_by(candidate)
-            and self._other.is_satisfied_by(candidate)
-        )
+        pass
 
 
 class OrSpecification(CompositeSpecification):
@@ -57,10 +54,7 @@ class OrSpecification(CompositeSpecification):
         self._other: Specification = other
 
     def is_satisfied_by(self, candidate: Union["User", str]):
-        return bool(
-            self._one.is_satisfied_by(candidate)
-            or self._other.is_satisfied_by(candidate)
-        )
+        pass
 
 
 class NotSpecification(CompositeSpecification):
@@ -68,7 +62,7 @@ class NotSpecification(CompositeSpecification):
         self._wrapped: Specification = wrapped
 
     def is_satisfied_by(self, candidate: Union["User", str]):
-        return bool(not self._wrapped.is_satisfied_by(candidate))
+        pass
 
 
 class User:
@@ -78,12 +72,12 @@ class User:
 
 class UserSpecification(CompositeSpecification):
     def is_satisfied_by(self, candidate: Union["User", str]) -> bool:
-        return isinstance(candidate, User)
+        pass
 
 
 class SuperUserSpecification(CompositeSpecification):
     def is_satisfied_by(self, candidate: "User") -> bool:
-        return getattr(candidate, "super_user", False)
+        pass
 
 
 def main():

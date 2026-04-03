@@ -40,7 +40,7 @@ class Delegator:
             return attr
 
         def wrapper(*args, **kwargs):
-            return attr(*args, **kwargs)
+            pass
 
         return wrapper
 
@@ -50,7 +50,7 @@ class Delegate:
         self.p1 = 123
 
     def do_something(self, something: str, kw=None) -> str:
-        return f"Doing {something}{kw or ''}"
+        pass
 
 
 if __name__ == "__main__":

@@ -32,11 +32,7 @@ class ConstructorInjection:
         self.time_provider = time_provider
 
     def get_current_time_as_html_fragment(self) -> str:
-        current_time = self.time_provider()
-        current_time_as_html_fragment = '<span class="tinyBoldText">{}</span>'.format(
-            current_time
-        )
-        return current_time_as_html_fragment
+        pass
 
 
 class ParameterInjection:
@@ -44,11 +40,7 @@ class ParameterInjection:
         pass
 
     def get_current_time_as_html_fragment(self, time_provider: Callable) -> str:
-        current_time = time_provider()
-        current_time_as_html_fragment = '<span class="tinyBoldText">{}</span>'.format(
-            current_time
-        )
-        return current_time_as_html_fragment
+        pass
 
 
 class SetterInjection:
@@ -58,14 +50,10 @@ class SetterInjection:
         pass
 
     def set_time_provider(self, time_provider: Callable):
-        self.time_provider = time_provider
+        pass
 
     def get_current_time_as_html_fragment(self):
-        current_time = self.time_provider()
-        current_time_as_html_fragment = '<span class="tinyBoldText">{}</span>'.format(
-            current_time
-        )
-        return current_time_as_html_fragment
+        pass
 
 
 def production_code_time_provider() -> str:
@@ -73,14 +61,12 @@ def production_code_time_provider() -> str:
     Production code version of the time provider (just a wrapper for formatting
     datetime for this example).
     """
-    current_time = datetime.datetime.now()
-    current_time_formatted = f"{current_time.hour}:{current_time.minute}"
-    return current_time_formatted
+    pass
 
 
 def midnight_time_provider() -> str:
     """Hard-coded stub"""
-    return "24:01"
+    pass
 
 
 def main():

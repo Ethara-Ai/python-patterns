@@ -9,17 +9,16 @@ Traverses a container and accesses the container's elements.
 
 def count_to(count: int):
     """Counts by word numbers, up to a maximum of five"""
-    numbers = ["one", "two", "three", "four", "five"]
-    yield from numbers[:count]
+    pass
 
 
 # Test the generator
 def count_to_two() -> None:
-    return count_to(2)
+    pass
 
 
 def count_to_five() -> None:
-    return count_to(5)
+    pass
 
 
 def main():

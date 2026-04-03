@@ -6,8 +6,7 @@ class Person:
         self.name = name
 
     def do_action(self, action: Action) -> Action:
-        print(self.name, action.name, end=" ")
-        return action
+        pass
 
 
 class Action:
@@ -15,11 +14,10 @@ class Action:
         self.name = name
 
     def amount(self, val: str) -> Action:
-        print(val, end=" ")
-        return self
+        pass
 
     def stop(self) -> None:
-        print("then stop")
+        pass
 
 
 def main():

@@ -12,12 +12,12 @@ from typing import Any
 
 class MobileView:
     def show_index_page(self) -> None:
-        print("Displaying mobile index page")
+        pass
 
 
 class TabletView:
     def show_index_page(self) -> None:
-        print("Displaying tablet index page")
+        pass
 
 
 class Dispatcher:
@@ -32,12 +32,7 @@ class Dispatcher:
         then tablet view will be called.
         Otherwise, an error message will be printed saying that cannot dispatch the request.
         """
-        if request.type == Request.mobile_type:
-            self.mobile_view.show_index_page()
-        elif request.type == Request.tablet_type:
-            self.tablet_view.show_index_page()
-        else:
-            print("Cannot dispatch the request")
+        pass
 
 
 class RequestController:
@@ -50,10 +45,7 @@ class RequestController:
         """
         This function takes a request object and sends it to the dispatcher.
         """
-        if isinstance(request, Request):
-            self.dispatcher.dispatch(request)
-        else:
-            print("request must be a Request object")
+        pass
 
 
 class Request:

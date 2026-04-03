@@ -49,18 +49,18 @@ class Building:
 # Concrete Buildings
 class House(Building):
     def build_floor(self) -> None:
-        self.floor = "One"
+        pass
 
     def build_size(self) -> None:
-        self.size = "Big"
+        pass
 
 
 class Flat(Building):
     def build_floor(self) -> None:
-        self.floor = "More than One"
+        pass
 
     def build_size(self) -> None:
-        self.size = "Small"
+        pass
 
 
 # In some very complex cases, it might be desirable to pull out the building
@@ -76,17 +76,14 @@ class ComplexBuilding:
 
 class ComplexHouse(ComplexBuilding):
     def build_floor(self) -> None:
-        self.floor = "One"
+        pass
 
     def build_size(self) -> None:
-        self.size = "Big and fancy"
+        pass
 
 
 def construct_building(cls) -> Building:
-    building = cls()
-    building.build_floor()
-    building.build_size()
-    return building
+    pass
 
 
 def main():

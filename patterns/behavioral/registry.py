@@ -15,7 +15,7 @@ class RegistryHolder(type):
 
     @classmethod
     def get_registry(cls):
-        return dict(cls.REGISTRY)
+        pass
 
 
 class BaseRegisteredClass(metaclass=RegistryHolder):

@@ -36,13 +36,13 @@ class CPU:
     """
 
     def freeze(self) -> None:
-        print("Freezing processor.")
+        pass
 
     def jump(self, position: str) -> None:
-        print("Jumping to:", position)
+        pass
 
     def execute(self) -> None:
-        print("Executing.")
+        pass
 
 
 class Memory:
@@ -51,7 +51,7 @@ class Memory:
     """
 
     def load(self, position: str, data: str) -> None:
-        print(f"Loading from {position} data: '{data}'.")
+        pass
 
 
 class SolidStateDrive:
@@ -60,7 +60,7 @@ class SolidStateDrive:
     """
 
     def read(self, lba: str, size: str) -> str:
-        return f"Some data from sector {lba} with size {size}"
+        pass
 
 
 class ComputerFacade:
@@ -74,10 +74,7 @@ class ComputerFacade:
         self.ssd = SolidStateDrive()
 
     def start(self):
-        self.cpu.freeze()
-        self.memory.load("0x00", self.ssd.read("100", "1024"))
-        self.cpu.jump("0x00")
-        self.cpu.execute()
+        pass
 
 
 def main():
