@@ -68,12 +68,7 @@ class GeometryTools:
         Raises:
             ValueError: If the shape type is unsupported.
         """
-        if isinstance(shape, Circle):
-            return math.pi * shape.radius**2
-        elif isinstance(shape, Rectangle):
-            return shape.width * shape.height
-        else:
-            raise ValueError("Unsupported shape type")
+        pass
 
     @staticmethod
     def calculate_perimeter(shape):
@@ -89,12 +84,7 @@ class GeometryTools:
         Raises:
             ValueError: If the shape type is unsupported.
         """
-        if isinstance(shape, Circle):
-            return 2 * math.pi * shape.radius
-        elif isinstance(shape, Rectangle):
-            return 2 * (shape.width + shape.height)
-        else:
-            raise ValueError("Unsupported shape type")
+        pass
 
     @staticmethod
     def move_to(shape, new_position: Position):
@@ -105,8 +95,7 @@ class GeometryTools:
             shape: The geometric shape to be moved.
             new_position: The new position to move the shape to.
         """
-        shape.position = new_position
-        print(f"Moved to ({shape.position.x}, {shape.position.y})")
+        pass
 
 
 def main():

@@ -41,14 +41,13 @@ class CompositeGraphic(Graphic):
         self.graphics: List[Graphic] = []
 
     def render(self) -> None:
-        for graphic in self.graphics:
-            graphic.render()
+        pass
 
     def add(self, graphic: Graphic) -> None:
-        self.graphics.append(graphic)
+        pass
 
     def remove(self, graphic: Graphic) -> None:
-        self.graphics.remove(graphic)
+        pass
 
 
 class Ellipse(Graphic):
@@ -56,7 +55,7 @@ class Ellipse(Graphic):
         self.name = name
 
     def render(self) -> None:
-        print(f"Ellipse: {self.name}")
+        pass
 
 
 def main():

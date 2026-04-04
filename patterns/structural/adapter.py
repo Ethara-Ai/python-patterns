@@ -38,7 +38,7 @@ class Dog:
         self.name = "Dog"
 
     def bark(self) -> str:
-        return "woof!"
+        pass
 
 
 class Cat:
@@ -46,7 +46,7 @@ class Cat:
         self.name = "Cat"
 
     def meow(self) -> str:
-        return "meow!"
+        pass
 
 
 class Human:
@@ -54,7 +54,7 @@ class Human:
         self.name = "Human"
 
     def speak(self) -> str:
-        return "'hello'"
+        pass
 
 
 class Car:
@@ -62,7 +62,7 @@ class Car:
         self.name = "Car"
 
     def make_noise(self, octane_level: int) -> str:
-        return f"vroom{'!' * octane_level}"
+        pass
 
 
 class Adapter:
@@ -85,7 +85,7 @@ class Adapter:
 
     def original_dict(self) -> Dict[str, Any]:
         """Print original object dict."""
-        return self.obj.__dict__
+        pass
 
 
 def main():

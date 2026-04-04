@@ -43,7 +43,7 @@ class Blackboard:
         }
 
     def add_expert(self, expert: AbstractExpert) -> None:
-        self.experts.append(expert)
+        pass
 
 
 class Controller:
@@ -57,11 +57,7 @@ class Controller:
         This function is a loop that runs until the progress reaches 100.
         It checks if an expert is eager to contribute and then calls its contribute method.
         """
-        while self.blackboard.common_state["progress"] < 100:
-            for expert in self.blackboard.experts:
-                if expert.is_eager_to_contribute:
-                    expert.contribute()
-        return self.blackboard.common_state["contributions"]
+        pass
 
 
 class Student(AbstractExpert):
@@ -72,13 +68,10 @@ class Student(AbstractExpert):
 
     @property
     def is_eager_to_contribute(self) -> bool:
-        return True
+        pass
 
     def contribute(self) -> None:
-        self.blackboard.common_state["problems"] += random.randint(1, 10)
-        self.blackboard.common_state["suggestions"] += random.randint(1, 10)
-        self.blackboard.common_state["contributions"] += [self.__class__.__name__]
-        self.blackboard.common_state["progress"] += random.randint(1, 2)
+        pass
 
 
 class Scientist(AbstractExpert):
@@ -89,13 +82,10 @@ class Scientist(AbstractExpert):
 
     @property
     def is_eager_to_contribute(self) -> int:
-        return random.randint(0, 1)
+        pass
 
     def contribute(self) -> None:
-        self.blackboard.common_state["problems"] += random.randint(10, 20)
-        self.blackboard.common_state["suggestions"] += random.randint(10, 20)
-        self.blackboard.common_state["contributions"] += [self.__class__.__name__]
-        self.blackboard.common_state["progress"] += random.randint(10, 30)
+        pass
 
 
 class Professor(AbstractExpert):
@@ -104,13 +94,10 @@ class Professor(AbstractExpert):
 
     @property
     def is_eager_to_contribute(self) -> bool:
-        return True if self.blackboard.common_state["problems"] > 100 else False
+        pass
 
     def contribute(self) -> None:
-        self.blackboard.common_state["problems"] += random.randint(1, 2)
-        self.blackboard.common_state["suggestions"] += random.randint(10, 20)
-        self.blackboard.common_state["contributions"] += [self.__class__.__name__]
-        self.blackboard.common_state["progress"] += random.randint(10, 100)
+        pass
 
 
 def main():

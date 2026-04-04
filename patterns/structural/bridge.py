@@ -11,13 +11,13 @@ from typing import Union
 # ConcreteImplementor 1/2
 class DrawingAPI1:
     def draw_circle(self, x: int, y: int, radius: float) -> None:
-        print(f"API1.circle at {x}:{y} radius {radius}")
+        pass
 
 
 # ConcreteImplementor 2/2
 class DrawingAPI2:
     def draw_circle(self, x: int, y: int, radius: float) -> None:
-        print(f"API2.circle at {x}:{y} radius {radius}")
+        pass
 
 
 # Refined Abstraction
@@ -32,11 +32,11 @@ class CircleShape:
 
     # low-level i.e. Implementation specific
     def draw(self) -> None:
-        self._drawing_api.draw_circle(self._x, self._y, self._radius)
+        pass
 
     # high-level i.e. Abstraction specific
     def scale(self, pct: float) -> None:
-        self._radius *= pct
+        pass
 
 
 def main():

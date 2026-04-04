@@ -50,10 +50,7 @@ class ProductModel(Model):
         yield from self.products
 
     def get(self, product: str) -> dict:
-        try:
-            return self.products[product]
-        except KeyError as e:
-            raise KeyError(str(e) + " not in the model's item list.")
+        pass
 
 
 class View(ABC):
@@ -80,29 +77,21 @@ class ConsoleView(View):
     """The View is the presentation layer of the application."""
 
     def show_item_list(self, item_type: str, item_list: list) -> None:
-        print(item_type.upper() + " LIST:")
-        for item in item_list:
-            print(item)
-        print("")
+        pass
 
     @staticmethod
     def capitalizer(string: str) -> str:
         """Capitalizes the first letter of a string and lowercases the rest."""
-        return string[0].upper() + string[1:].lower()
+        pass
 
     def show_item_information(
         self, item_type: str, item_name: str, item_info: dict
     ) -> None:
         """Will look for item information by iterating over key,value pairs"""
-        print(item_type.upper() + " INFORMATION:")
-        printout = "Name: %s" % item_name
-        for key, value in item_info.items():
-            printout += ", " + self.capitalizer(str(key)) + ": " + str(value)
-        printout += "\n"
-        print(printout)
+        pass
 
     def item_not_found(self, item_type: str, item_name: str) -> None:
-        print(f'That {item_type} "{item_name}" does not exist in the records')
+        pass
 
 
 class Controller:
@@ -113,22 +102,14 @@ class Controller:
         self.view: View = view_class
 
     def show_items(self) -> None:
-        items = list(self.model)
-        item_type = self.model.item_type
-        self.view.show_item_list(item_type, items)
+        pass
 
     def show_item_information(self, item_name: str) -> None:
         """
         Show information about a {item_type} item.
         :param str item_name: the name of the {item_type} item to show information about
         """
-        item_type: str = self.model.item_type
-        try:
-            item_info: dict = self.model.get(item_name)
-        except Exception:
-            self.view.item_not_found(item_type, item_name)
-        else:
-            self.view.show_item_information(item_type, item_name, item_info)
+        pass
 
 
 class Router:

@@ -33,11 +33,7 @@ class Prototype:
 
     def clone(self, **attrs: Any) -> Prototype:
         """Clone a prototype and update inner attributes dictionary"""
-        # Python in Practice, Mark Summerfield
-        # copy.deepcopy can be used instead of next line.
-        obj = self.__class__(**self.__dict__)
-        obj.__dict__.update(attrs)
-        return obj
+        pass
 
 
 class PrototypeDispatcher:
@@ -46,15 +42,15 @@ class PrototypeDispatcher:
 
     def get_objects(self) -> dict[str, Prototype]:
         """Get all objects"""
-        return self._objects
+        pass
 
     def register_object(self, name: str, obj: Prototype) -> None:
         """Register an object"""
-        self._objects[name] = obj
+        pass
 
     def unregister_object(self, name: str) -> None:
         """Unregister an object"""
-        del self._objects[name]
+        pass
 
 
 def main() -> None:

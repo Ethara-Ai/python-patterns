@@ -15,16 +15,7 @@ from typing import Callable
 class DiscountStrategyValidator:  # Descriptor class for check perform
     @staticmethod
     def validate(obj: Order, value: Callable) -> bool:
-        try:
-            if obj.price - value(obj) < 0:
-                raise ValueError(
-                    f"Discount cannot be applied due to negative price resulting. {value.__name__}"
-                )
-        except ValueError as ex:
-            print(str(ex))
-            return False
-        else:
-            return True
+        pass
 
     def __set_name__(self, owner, name: str) -> None:
         self.private_name = f"_{name}"
@@ -47,12 +38,7 @@ class Order:
         self.discount_strategy = discount_strategy
 
     def apply_discount(self) -> float:
-        if self.discount_strategy:
-            discount = self.discount_strategy(self)
-        else:
-            discount = 0
-
-        return self.price - discount
+        pass
 
     def __repr__(self) -> str:
         strategy = getattr(self.discount_strategy, "__name__", None)
@@ -60,11 +46,11 @@ class Order:
 
 
 def ten_percent_discount(order: Order) -> float:
-    return order.price * 0.10
+    pass
 
 
 def on_sale_discount(order: Order) -> float:
-    return order.price * 0.25 + 20
+    pass
 
 
 def main():

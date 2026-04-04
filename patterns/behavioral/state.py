@@ -16,10 +16,7 @@ class State:
 
     def scan(self) -> None:
         """Scan the dial to the next station"""
-        self.pos += 1
-        if self.pos == len(self.stations):
-            self.pos = 0
-        print(f"Scanning... Station is {self.stations[self.pos]} {self.name}")
+        pass
 
 
 class AmState(State):
@@ -30,8 +27,7 @@ class AmState(State):
         self.name = "AM"
 
     def toggle_amfm(self) -> None:
-        print("Switching to FM")
-        self.radio.state = self.radio.fmstate
+        pass
 
 
 class FmState(State):
@@ -42,8 +38,7 @@ class FmState(State):
         self.name = "FM"
 
     def toggle_amfm(self) -> None:
-        print("Switching to AM")
-        self.radio.state = self.radio.amstate
+        pass
 
 
 class Radio:
@@ -56,10 +51,10 @@ class Radio:
         self.state = self.amstate
 
     def toggle_amfm(self) -> None:
-        self.state.toggle_amfm()
+        pass
 
     def scan(self) -> None:
-        self.state.scan()
+        pass
 
 
 def main():

@@ -43,15 +43,7 @@ def lazy_property2(fn: Callable) -> property:
     The function decorated is called the first time to retrieve the result and
     then that calculated result is used the next time you access the value.
     """
-    attr = "_lazy__" + fn.__name__
-
-    @property
-    def _lazy_property(self):
-        if not hasattr(self, attr):
-            setattr(self, attr, fn(self))
-        return getattr(self, attr)
-
-    return _lazy_property
+    pass
 
 
 class Person:
@@ -63,13 +55,11 @@ class Person:
     @lazy_property
     def relatives(self) -> str:
         # Get all relatives, let's assume that it costs much time.
-        relatives = "Many relatives."
-        return relatives
+        pass
 
     @lazy_property2
     def parents(self) -> str:
-        self.call_count2 += 1
-        return "Father and mother"
+        pass
 
 
 def main():

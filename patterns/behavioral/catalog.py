@@ -28,18 +28,18 @@ class Catalog:
 
     @staticmethod
     def _static_method_1() -> str:
-        return "executed method 1!"
+        pass
 
     @staticmethod
     def _static_method_2() -> str:
-        return "executed method 2!"
+        pass
 
     def main_method(self) -> str:
         """will execute either _static_method_1 or _static_method_2
 
         depending on self.param value
         """
-        return self._static_method_choices[self.param]()
+        pass
 
 
 # Alternative implementation for different levels of methods
@@ -58,10 +58,10 @@ class CatalogInstance:
             raise ValueError(f"Invalid Value for Param: {param}")
 
     def _instance_method_1(self) -> str:
-        return f"Value {self.x1}"
+        pass
 
     def _instance_method_2(self) -> str:
-        return f"Value {self.x2}"
+        pass
 
     _instance_method_choices = {
         "param_value_1": _instance_method_1,
@@ -73,7 +73,7 @@ class CatalogInstance:
 
         depending on self.param value
         """
-        return self._instance_method_choices[self.param].__get__(self)()  # type: ignore
+        pass
         # type ignore reason: https://github.com/python/mypy/issues/10206
 
 
@@ -94,11 +94,11 @@ class CatalogClass:
 
     @classmethod
     def _class_method_1(cls) -> str:
-        return f"Value {cls.x1}"
+        pass
 
     @classmethod
     def _class_method_2(cls) -> str:
-        return f"Value {cls.x2}"
+        pass
 
     _class_method_choices = {
         "param_value_1": _class_method_1,
@@ -110,7 +110,7 @@ class CatalogClass:
 
         depending on self.param value
         """
-        return self._class_method_choices[self.param].__get__(None, self.__class__)()  # type: ignore
+        pass
         # type ignore reason: https://github.com/python/mypy/issues/10206
 
 
@@ -128,11 +128,11 @@ class CatalogStatic:
 
     @staticmethod
     def _static_method_1() -> str:
-        return "executed method 1!"
+        pass
 
     @staticmethod
     def _static_method_2() -> str:
-        return "executed method 2!"
+        pass
 
     _static_method_choices = {
         "param_value_1": _static_method_1,
@@ -144,8 +144,7 @@ class CatalogStatic:
 
         depending on self.param value
         """
-
-        return self._static_method_choices[self.param].__get__(None, self.__class__)()  # type: ignore
+        pass
         # type ignore reason: https://github.com/python/mypy/issues/10206
 
 

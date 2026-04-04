@@ -15,7 +15,7 @@ class ChatRoom:
     """Mediator class"""
 
     def display_message(self, user: User, message: str) -> None:
-        return f"[{user} says]: {message}"
+        pass
 
 
 class User:
@@ -26,7 +26,7 @@ class User:
         self.chat_room = ChatRoom()
 
     def say(self, message: str) -> None:
-        return self.chat_room.display_message(self, message)
+        pass
 
     def __str__(self) -> str:
         return self.name

@@ -10,13 +10,7 @@ from typing import Any, Callable, List, Type
 
 
 def memento(obj: Any, deep: bool = False) -> Callable:
-    state = deepcopy(obj.__dict__) if deep else copy(obj.__dict__)
-
-    def restore() -> None:
-        obj.__dict__.clear()
-        obj.__dict__.update(state)
-
-    return restore
+    pass
 
 
 class Transaction:
@@ -34,11 +28,10 @@ class Transaction:
         self.commit()
 
     def commit(self) -> None:
-        self.states = [memento(target, self.deep) for target in self.targets]
+        pass
 
     def rollback(self) -> None:
-        for a_state in self.states:
-            a_state()
+        pass
 
 
 def Transactional(method):
@@ -47,26 +40,7 @@ def Transactional(method):
 
     :param method: The function to be decorated.
     """
-
-    def __init__(self, method: Callable) -> None:
-        self.method = method
-
-    def __get__(self, obj: Any, T: Type) -> Callable:
-        """
-        A decorator that makes a function transactional.
-
-        :param method: The function to be decorated.
-        """
-
-        def transaction(*args, **kwargs):
-            state = memento(obj)
-            try:
-                return self.method(obj, *args, **kwargs)
-            except Exception as e:
-                state()
-                raise e
-
-    return transaction
+    pass
 
 
 class NumObj:
@@ -77,12 +51,11 @@ class NumObj:
         return f"<{self.__class__.__name__}: {self.value!r}>"
 
     def increment(self) -> None:
-        self.value += 1
+        pass
 
     @Transactional
     def do_stuff(self) -> None:
-        self.value = "1111"  # <- invalid value
-        self.increment()  # <- will fail and rollback
+        pass
 
 
 def main():

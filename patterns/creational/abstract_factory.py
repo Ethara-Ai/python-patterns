@@ -47,7 +47,7 @@ class Pet:
 
 class Dog(Pet):
     def speak(self) -> None:
-        print("woof")
+        pass
 
     def __str__(self) -> str:
         return f"Dog<{self.name}>"
@@ -55,7 +55,7 @@ class Dog(Pet):
 
 class Cat(Pet):
     def speak(self) -> None:
-        print("meow")
+        pass
 
     def __str__(self) -> str:
         return f"Cat<{self.name}>"
@@ -71,10 +71,7 @@ class PetShop:
 
     def buy_pet(self, name: str) -> Pet:
         """Creates and shows a pet using the abstract factory"""
-
-        pet = self.pet_factory(name)
-        print(f"Here is your lovely {pet}")
-        return pet
+        pass
 
 
 # Show pets with various factories
